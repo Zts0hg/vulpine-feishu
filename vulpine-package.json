@@ -1,0 +1,7 @@
+{
+  "manifestVersion": 1,
+  "name": "feishu",
+  "version": "1.0.0",
+  "hostApi": {"minInclusive": "1.0.0", "maxExclusive": "2.0.0"},
+  "service": {"version": 1, "command": ["./bot"], "env": ["FEISHU_APP_ID", "FEISHU_APP_SECRET"]}
+}
