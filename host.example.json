@@ -1,0 +1,18 @@
+{
+  "projects": {
+    "client": {
+      "root": "/srv/code/client",
+      "personalSkills": [],
+      "personalMCP": [],
+      "personalPackages": []
+    },
+    "server": {
+      "root": "/srv/code/server"
+    }
+  },
+  "concurrency": 4,
+  "queueSeconds": 1800,
+  "runSeconds": 1800,
+  "waitSeconds": 1800,
+  "maxTurns": 0
+}

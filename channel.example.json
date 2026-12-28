@@ -1,0 +1,10 @@
+{
+  "groups": {
+    "oc_client": "client",
+    "oc_server": "server"
+  },
+  "users": {
+    "client": ["ou_wang", "ou_li"],
+    "server": ["ou_wang"]
+  }
+}

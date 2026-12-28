@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the extension
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Check formatting
+        run: test -z "$(gofmt -l .)"
+
+      - name: Download and verify modules
+        run: |
+          go mod download
+          go mod verify
+
+      - name: Test and vet the production and fixture builds
+        env:
+          GOPROXY: "off"
+        run: |
+          go test ./...
+          go test -race ./...
+          go vet ./...
+          go test -tags fixture ./...
+          go test -race -tags fixture ./...
+          go vet -tags fixture ./...
+
+      - name: Build the installable package
+        env:
+          GOPROXY: "off"
+        run: |
+          make build
+          test -x dist/bot
+          cmp vulpine-package.json dist/vulpine-package.json
